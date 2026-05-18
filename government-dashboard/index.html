@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Dashboard متابعة تنفيذ المنهاج الوزاري العراقي 2026–2029</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=IBM+Plex+Sans+Arabic:wght@400;600;700&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <aside class="sidebar" aria-label="التنقل الرئيسي">
+    <div class="brand-block">
+      <div class="coat" aria-hidden="true">ج.ع</div>
+      <div>
+        <strong>رئاسة الوزراء</strong>
+        <span>الأمانة العامة لمجلس الوزراء</span>
+      </div>
+    </div>
+    <nav id="mainNav"></nav>
+  </aside>
+
+  <main class="shell">
+    <header class="topbar">
+      <div class="logos">
+        <div class="logo-card"><span>شعار جمهورية العراق</span></div>
+        <div class="logo-card gold"><span>شعار الأمانة العامة</span></div>
+      </div>
+      <div class="title-block">
+        <p class="eyebrow">Executive Government Performance Dashboard</p>
+        <h1>Dashboard متابعة تنفيذ المنهاج الوزاري العراقي 2026–2029</h1>
+        <p>نظام سيادي لمتابعة المحاور، الالتزامات، البرامج، المشاريع، المخاطر، والتقارير التنفيذية.</p>
+      </div>
+      <div class="report-meta">
+        <label>نوع التقرير</label>
+        <select id="reportType" aria-label="نوع التقرير">
+          <option>أسبوعي</option>
+          <option selected>شهري</option>
+          <option>نصف سنوي</option>
+          <option>سنوي</option>
+        </select>
+        <span>آخر تحديث: <strong id="lastUpdate">غير متوفر في الملف</strong></span>
+      </div>
+    </header>
+
+    <section class="notice">
+      <strong>ملاحظة حوكمة البيانات:</strong>
+      تم بناء هذا النموذج حصراً على المحاور والوزارات الواردة في طلب المستخدم. الالتزامات التفصيلية، المشاريع، التواريخ، الكلف، ونسب الإنجاز غير متوفرة في الملفات داخل المستودع، لذلك تظهر كـ <b>"غير متوفر في الملف"</b> دون اختراع بيانات.
+    </section>
+
+    <section id="overview" class="page active" data-title="الصفحة الرئيسية">
+      <div class="section-heading">
+        <div><span>01</span><h2>الصفحة الرئيسية Executive Overview</h2></div>
+        <p>لوحة قرار عليا مختصرة تعرض حالة التنفيذ الوطنية ومناطق التعثر والإنذار المبكر.</p>
+      </div>
+      <div id="kpiGrid" class="kpi-grid"></div>
+      <div class="grid two">
+        <article class="panel">
+          <h3>توزيع المحاور حسب الحالة</h3>
+          <div class="donut-wrap"><div class="donut"></div><ul class="legend"><li><i class="ok"></i> منجز: غير متوفر في الملف</li><li><i class="run"></i> قيد الإنجاز: غير متوفر في الملف</li><li><i class="risk"></i> متعثر/حرج: غير متوفر في الملف</li></ul></div>
+        </article>
+        <article class="panel">
+          <h3>شجرة المتابعة التنفيذية</h3>
+          <div class="flow"><span>المنهاج الوزاري</span><b>←</b><span>المحور</span><b>←</b><span>الالتزام</span><b>←</b><span>المشروع</span><b>←</b><span>الوزارة</span><b>←</b><span>التقرير</span><b>←</b><span>المخاطر</span></div>
+        </article>
+      </div>
+    </section>
+
+    <section id="axes" class="page" data-title="المحاور الاستراتيجية">
+      <div class="section-heading"><div><span>02</span><h2>صفحة المحاور الاستراتيجية</h2></div><p>بطاقات تنفيذية للمحاور الأربعة عشر مع BSC مختصر لكل محور.</p></div>
+      <div id="axisCards" class="cards-grid"></div>
+    </section>
+
+    <section id="ministries" class="page" data-title="الوزارات">
+      <div class="section-heading"><div><span>03</span><h2>صفحة الوزارات</h2></div><p>متابعة أداء الوزارات والجهات المالكة للالتزامات والمشاريع.</p></div>
+      <div id="ministryCards" class="cards-grid"></div>
+    </section>
+
+    <section id="commitments" class="page" data-title="الالتزامات">
+      <div class="section-heading"><div><span>04</span><h2>صفحة الالتزامات</h2></div><p>سجل التزامات قابل للربط بالمحاور والوزارات والمشاريع والتقارير.</p></div>
+      <div class="panel table-panel"><table><thead><tr><th>الالتزام</th><th>المحور</th><th>الوزارة</th><th>المشاريع</th><th>نسبة الإنجاز</th><th>الحالة</th></tr></thead><tbody id="commitmentRows"></tbody></table></div>
+    </section>
+
+    <section id="projects" class="page" data-title="المشاريع والبرامج">
+      <div class="section-heading"><div><span>05</span><h2>صفحة المشاريع والبرامج</h2></div><p>سجل تنفيذي لمشاريع 100 يوم والمشاريع الاستراتيجية لأربع سنوات.</p></div>
+      <div class="tabs"><button class="active">مشاريع 100 يوم</button><button>مشاريع استراتيجية 4 سنوات</button></div>
+      <div class="panel table-panel wide"><table><thead><tr><th>اسم المشروع</th><th>المحور</th><th>الوزارة</th><th>الالتزام</th><th>الوصف</th><th>تاريخ البدء</th><th>تاريخ الانتهاء</th><th>نسبة الإنجاز</th><th>الوقت المتبقي</th><th>المخطط المالي</th><th>الصرف الفعلي</th><th>الانحراف المالي</th><th>الحالة</th><th>مستوى الخطورة</th><th>الإجراء التصحيحي</th></tr></thead><tbody id="projectRows"></tbody></table></div>
+    </section>
+
+    <section id="risks" class="page" data-title="المخاطر">
+      <div class="section-heading"><div><span>06</span><h2>صفحة المخاطر</h2></div><p>مصفوفة مخاطر وطنية تربط الخطر بالمشروع والجهة المسؤولة ومؤشر الإنذار المبكر.</p></div>
+      <div class="risk-matrix"><div>تأثير عالٍ / احتمال عالٍ<br><b>حرج</b></div><div>تأثير عالٍ / احتمال متوسط<br><b>عالٍ</b></div><div>تأثير متوسط / احتمال عالٍ<br><b>عالٍ</b></div><div>تأثير منخفض / احتمال منخفض<br><b>منخفض</b></div></div>
+      <div class="panel table-panel"><table><thead><tr><th>الخطر</th><th>نوع الخطر</th><th>الاحتمالية</th><th>التأثير</th><th>مستوى الخطورة</th><th>مؤشر الإنذار المبكر</th><th>المعالجة</th><th>الجهة المسؤولة</th></tr></thead><tbody id="riskRows"></tbody></table></div>
+    </section>
+
+    <section id="reports" class="page" data-title="التقارير التنفيذية">
+      <div class="section-heading"><div><span>07</span><h2>صفحة التقارير التنفيذية</h2></div><p>قوالب أسبوعية وشهرية ونصف سنوية وسنوية لرئاسة الوزراء.</p></div>
+      <div id="reportCards" class="report-grid"></div>
+    </section>
+
+    <section id="finance" class="page" data-title="الأداء المالي والزمني">
+      <div class="section-heading"><div><span>08</span><h2>صفحة الأداء المالي والزمني</h2></div><p>متابعة الانحراف المالي والزمني وربطه بمستويات الإنجاز والمخاطر.</p></div>
+      <div class="grid two"><article class="panel"><h3>الأداء المالي</h3><div class="bar-row"><span>المخطط المالي</span><div><i style="width:0%"></i></div><b>غير متوفر في الملف</b></div><div class="bar-row"><span>الصرف الفعلي</span><div><i style="width:0%"></i></div><b>غير متوفر في الملف</b></div><div class="bar-row alert"><span>الانحراف المالي</span><div><i style="width:0%"></i></div><b>غير متوفر في الملف</b></div></article><article class="panel"><h3>الأداء الزمني</h3><div class="timeline"><span>2026</span><span>2027</span><span>2028</span><span>2029</span></div><p class="muted">تواريخ البدء والانتهاء والوقت المتبقي غير متوفرة في الملف.</p></article></div>
+    </section>
+
+    <section id="bsc" class="page" data-title="بطاقة الأداء المتوازن BSC">
+      <div class="section-heading"><div><span>09</span><h2>بطاقة الأداء المتوازن BSC</h2></div><p>إطار قياس يربط القدرات بالعمليات والكفاءة المالية والأثر المجتمعي.</p></div>
+      <div class="panel bsc-panel" id="bscPanel"></div>
+    </section>
+
+    <section id="early" class="page" data-title="الإنذار المبكر والتحليل الاستراتيجي">
+      <div class="section-heading"><div><span>10</span><h2>صفحة الإنذار المبكر والتحليل الاستراتيجي</h2></div><p>تحويل الانحرافات إلى قرارات تنفيذية مبكرة قبل تحولها إلى تعثر.</p></div>
+      <div class="grid three"><article class="panel signal red"><h3>الرابط السببي الأخطر</h3><p>ضعف تحويل التعلم والنمو إلى عمليات داخلية قابلة للقياس يؤدي إلى إنفاق لا ينعكس على أثر مجتمعي.</p></article><article class="panel signal orange"><h3>Early Warning KPI</h3><p>نسبة المشاريع التي تتجاوز عتبة انحراف زمني أو مالي محددة قبل نهاية الربع.</p></article><article class="panel signal green"><h3>نصيحة تنفيذية حاسمة</h3><p>اعتماد اجتماع حسم شهري للمشاريع الحرجة برئاسة جهة عليا مع صلاحيات إزالة العوائق.</p></article></div>
+      <div class="panel"><h3>التحليل الذكي التنفيذي</h3><ul class="smart-list"><li>منع العزلة الوظيفية عبر فرق مشتركة ومؤشرات مشتركة بين الوزارات.</li><li>تجربة المواطن Frictionless تتحقق بتقليل الخطوات، توحيد القنوات، والقياس من منظور المستفيد.</li><li>خفض الإنفاق لا يعد نجاحاً إلا إذا ارتبط بتحسن جودة الخدمة أو اتساع أثرها.</li><li>المؤشر الأهم للثقة المؤسسية: معدل رضا المستفيد والثقة بالخدمة بعد إنجاز المعاملة.</li></ul></div>
+    </section>
+
+    <section id="dataModel" class="page" data-title="نموذج البيانات">
+      <div class="section-heading"><div><span>11</span><h2>Data Model — نموذج بيانات Power BI</h2></div><p>تصميم نجمي يربط المنهاج بالمحاور والالتزامات والمشاريع والوزارات والتقارير والمخاطر وKPI.</p></div>
+      <div id="schemaGrid" class="schema-grid"></div>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
